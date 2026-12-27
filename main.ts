@@ -1,4 +1,5 @@
 // Boost X entry for boost-x-daily-20261227-2000.
+// The four posts quote @makefunai pool posts for boost-x-daily-20261227-2000.
 // Reads POSTS.json beside this file, validates the post list, and writes
 // {"posts":[...]} to $MAKEFUN_OUTPUT_DIR/POSTS.json (default /output).
 // Node 22 stdlib only, deterministic, no network.
@@ -53,6 +54,9 @@ function readPosts(): string[] {
   for (const item of posts) {
     if (typeof item !== "string") {
       fail("each post must be a string URL");
+    }
+    if (item.trim() === "") {
+      fail("each post must not be empty or whitespace-only");
     }
     const match = urlPattern.exec(item);
     if (!match) {
